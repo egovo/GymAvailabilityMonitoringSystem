@@ -10,7 +10,9 @@ export const sites = [
     adapter: "okegawa",
     monthsAhead: 3,
     minVacantMinutes: 120,
-    baseUrl: "https://okegawa-sunarena.or.jp/okesun/akijyou/index2.php",
+    // 2026年のPHP脆弱性対応に伴うサイト移転で、ドメイン・パスが変更された
+    // (旧: okegawa-sunarena.or.jp/okesun/akijyou/index2.php)
+    baseUrl: "https://okegawa-kousya.jp/okesun_yoyaku/okesun/akijyou/index2.php",
     courtLabels: ["バドミ０１", "バドミ０２", "バドミ０３", "バドミ０４"]
   },
   {
