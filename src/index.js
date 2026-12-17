@@ -12,6 +12,9 @@ import { checkSite as checkAgeo } from "./sites/ageo.js";
 
 const adapters = { okegawa: checkOkegawa, hasuda: checkHasuda, ageo: checkAgeo };
 const DASHBOARD_URL = "https://egovo.github.io/GymAvailabilityMonitoringSystem/";
+// LINEの無料メッセージ上限を圧迫しないよう、通知は桶川サンアリーナのみに限定する。
+// 他施設(hasuda/ageo)はチェック・ダッシュボード更新は行うが、LINE通知は送らない。
+const NOTIFY_SITE_ID = "okegawa";
 
 // 週境界の再訪問等で同じ枠が複数回検出されることがあるため、通知・ダッシュボードに出す前に重複を除く
 function dedupeResults(results) {
@@ -97,13 +100,19 @@ async function checkOneSite(siteConfig) {
     results = withDuration(dedupeResults(await adapter(siteConfig)));
     const previous = loadLastResults(siteConfig.id);
 
+    const shouldNotify = siteConfig.id === NOTIFY_SITE_ID;
+
     if (previous === null) {
       // 初回チェックは差分を出しようがないため、件数のみ知らせる
       if (results.length > 0) {
-        const msg = `🏀 体育館空き状況監視システム\n\n初回チェックで${results.length}件の空き枠を検出しました。\n\n📊 ダッシュボードで確認: ${DASHBOARD_URL}`;
-        await sendLineMessage(msg);
+        if (shouldNotify) {
+          const msg = `🏀 体育館空き状況監視システム\n\n初回チェックで${results.length}件の空き枠を検出しました。\n\n📊 ダッシュボードで確認: ${DASHBOARD_URL}`;
+          await sendLineMessage(msg);
+          writeLog(`[${siteConfig.id}] 初回チェック・通知送信完了`);
+        } else {
+          writeLog(`[${siteConfig.id}] 初回チェック・通知対象外のため通知せず`);
+        }
         historyEvent = buildDiffHistoryEvent(siteConfig, results, []);
-        writeLog(`[${siteConfig.id}] 初回チェック・通知送信完了`);
       } else {
         writeLog(`[${siteConfig.id}] 初回チェック・空きなし`);
       }
@@ -112,9 +121,13 @@ async function checkOneSite(siteConfig) {
       if (added.length === 0 && removed.length === 0) {
         writeLog(`[${siteConfig.id}] 前回と同じため通知せず`);
       } else {
-        await sendLineMessage(buildDiffMessage());
+        if (shouldNotify) {
+          await sendLineMessage(buildDiffMessage());
+          writeLog(`[${siteConfig.id}] 通知送信完了(追加${added.length}件/削除${removed.length}件)`);
+        } else {
+          writeLog(`[${siteConfig.id}] 差分あり(追加${added.length}件/削除${removed.length}件)だが通知対象外のため通知せず`);
+        }
         historyEvent = buildDiffHistoryEvent(siteConfig, added, removed);
-        writeLog(`[${siteConfig.id}] 通知送信完了(追加${added.length}件/削除${removed.length}件)`);
       }
     }
 
@@ -122,8 +135,10 @@ async function checkOneSite(siteConfig) {
   } catch (err) {
     error = err.message;
     writeLog(`[${siteConfig.id}] エラー発生: ${err.message}`);
-    // エラー時もダッシュボードへ誘導し、詳細はダッシュボード側で確認できるようにする
-    await sendLineMessage(`⚠️【システムエラー】${siteConfig.name}\n${err.message}\n\n📊 ダッシュボードで確認: ${DASHBOARD_URL}`);
+    // 通知対象(桶川)のみLINEへ誘導。他施設のエラーはダッシュボード・履歴でのみ確認する
+    if (siteConfig.id === NOTIFY_SITE_ID) {
+      await sendLineMessage(`⚠️【システムエラー】${siteConfig.name}\n${err.message}\n\n📊 ダッシュボードで確認: ${DASHBOARD_URL}`);
+    }
     historyEvent = buildErrorHistoryEvent(siteConfig, err.message);
   }
   writeLog(`=== [${siteConfig.id}] 処理終了 ===`);
