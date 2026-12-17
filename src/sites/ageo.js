@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import dayjs from "dayjs";
+import fs from "fs";
 import { writeLog } from "../lib/logger.js";
 import { getTargetDates } from "../lib/dateUtils.js";
 import { loadFingerprints, saveFingerprints } from "../lib/state.js";
@@ -8,8 +9,29 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 const SKIP_STATUS = new Set(["空きなし", "申込期間外", "公開対象外", "利用時間外"]);
 
+// サイト側がクラウド経由のアクセスで応答が遅い可能性があるため、通常より長めに待つ
+const ACTION_TIMEOUT = 60000;
+
+const DEBUG_DIR = "./logs/debug";
+
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// 失敗時点の画面をスクリーンショット・HTMLで保存する(logs/配下はActionsのartifactとして
+// アップロードされるため、CI環境特有の失敗(クラウドIP遮断など)かどうかを後から調査できる)
+async function saveDebugArtifacts(siteId, page, err) {
+  if (!page) return;
+  try {
+    fs.mkdirSync(DEBUG_DIR, { recursive: true });
+    const base = `${DEBUG_DIR}/${siteId}-${dayjs().format("YYYYMMDD-HHmmss-SSS")}`;
+    await page.screenshot({ path: `${base}.png`, fullPage: true }).catch(() => {});
+    const html = await page.content().catch(() => `(HTML取得不可: ${err.message})`);
+    fs.writeFileSync(`${base}.html`, html);
+    writeLog(`[${siteId}] 失敗時点のデバッグ情報を保存: ${base}.png / ${base}.html`);
+  } catch (debugErr) {
+    writeLog(`[${siteId}] デバッグ情報の保存に失敗: ${debugErr.message}`);
+  }
 }
 
 // Home画面から施設別空き状況(週表示)まで遷移し、指定週数ぶん「次の期間」を押して進める
@@ -18,26 +40,33 @@ function sleep(ms) {
 async function gotoWeekOnce(browser, siteConfig, weekIndex) {
   const context = await browser.newContext({ userAgent: UA });
   const page = await context.newPage();
-  await page.goto(siteConfig.homeUrl, { waitUntil: "networkidle", timeout: 30000 });
 
-  await page.click("text=施設種類から探す");
-  await page.waitForTimeout(300);
-  await page.click(`text=${siteConfig.facilityCategory}`);
-  await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(500);
-  await page.locator(`text=${siteConfig.facilityName}`).first().click();
-  await page.waitForTimeout(300);
-  await page.getByRole("button", { name: "次へ進む" }).first().click();
-  await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(500);
+  try {
+    await page.goto(siteConfig.homeUrl, { waitUntil: "networkidle", timeout: ACTION_TIMEOUT });
 
-  for (let i = 0; i < weekIndex; i++) {
-    await page.click("text=次の期間");
-    await page.waitForLoadState("networkidle");
+    await page.click("text=施設種類から探す", { timeout: ACTION_TIMEOUT });
     await page.waitForTimeout(300);
-  }
+    await page.click(`text=${siteConfig.facilityCategory}`, { timeout: ACTION_TIMEOUT });
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
+    await page.locator(`text=${siteConfig.facilityName}`).first().click({ timeout: ACTION_TIMEOUT });
+    await page.waitForTimeout(300);
+    await page.getByRole("button", { name: "次へ進む" }).first().click({ timeout: ACTION_TIMEOUT });
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
 
-  return { page, context };
+    for (let i = 0; i < weekIndex; i++) {
+      await page.click("text=次の期間", { timeout: ACTION_TIMEOUT });
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(300);
+    }
+
+    return { page, context };
+  } catch (err) {
+    await saveDebugArtifacts(siteConfig.id, page, err);
+    await context.close();
+    throw err;
+  }
 }
 
 // サーバーへの負荷軽減のため各アクセス間隔をあけつつ、一時的な失敗はリトライする
