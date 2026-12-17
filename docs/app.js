@@ -56,6 +56,18 @@ function relativeTime(isoString) {
   return `${day}日前`;
 }
 
+// JST(UTC+9固定、夏時間なし)での「今日」をYYYY-MM-DD文字列で返す
+function todayJSTDateStr() {
+  const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
+// サイトのエラーが続き前回取得分を表示し続けている間、過去日の枠が残り続けることがあるため、
+// 当日より前の日付は表示対象から除外する
+function isPastDate(dateStr, todayStr) {
+  return dateStr < todayStr;
+}
+
 // このシステムは土日祝のみを対象にしているため、土日以外は必然的に祝日
 function weekdayInfoOf(dateStr) {
   const d = new Date(`${dateStr}T00:00:00+09:00`);
@@ -123,10 +135,11 @@ function renderHeader() {
 
 function renderOverview() {
   const sites = state.data.sites || [];
+  const todayStr = todayJSTDateStr();
   els.overview.innerHTML = sites
     .map((site, i) => {
       const color = colorFor(site.id, i);
-      const count = (site.results || []).length;
+      const count = (site.results || []).filter(r => !isPastDate(r.date, todayStr)).length;
       const isOff = state.activeSites.size > 0 && !state.activeSites.has(site.id);
       let statusClass = "";
       let metaText = `最終確認: ${relativeTime(site.checkedAt)}`;
@@ -262,11 +275,13 @@ function setMinDuration(minutes) {
 function renderResults() {
   const sites = state.data.sites || [];
   const activeSites = sites.filter(s => state.activeSites.size === 0 || state.activeSites.has(s.id));
+  const todayStr = todayJSTDateStr();
 
   const byDate = {};
   activeSites.forEach((site, i) => {
     const color = colorFor(site.id, i);
     (site.results || []).forEach(r => {
+      if (isPastDate(r.date, todayStr)) return;
       if (r.durationMinutes != null && r.durationMinutes < state.minDuration) return;
       const wd = weekdayInfoOf(r.date);
       if (state.activeWeekdays.size > 0 && !state.activeWeekdays.has(wd.key)) return;
