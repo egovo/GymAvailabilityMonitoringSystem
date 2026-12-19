@@ -4,6 +4,17 @@
     "siteName": "蓮田市公共施設予約・案内システム",
     "facilityName": "総合市民体育館パルシー",
     "roomName": "サブアリーナ全面",
+    "date": "2026-12-19",
+    "url": "https://www.task-asp.net/cu/eg/ykr112381.task",
+    "timeStart": "09:00",
+    "timeEnd": "21:30",
+    "durationMinutes": 750
+  },
+  {
+    "siteId": "hasuda",
+    "siteName": "蓮田市公共施設予約・案内システム",
+    "facilityName": "総合市民体育館パルシー",
+    "roomName": "サブアリーナ全面",
     "date": "2026-12-20",
     "url": "https://www.task-asp.net/cu/eg/ykr112381.task",
     "timeStart": "12:00",
@@ -15,11 +26,33 @@
     "siteName": "蓮田市公共施設予約・案内システム",
     "facilityName": "総合市民体育館パルシー",
     "roomName": "サブアリーナ１／２面Ａ",
+    "date": "2026-12-19",
+    "url": "https://www.task-asp.net/cu/eg/ykr112381.task",
+    "timeStart": "09:00",
+    "timeEnd": "21:30",
+    "durationMinutes": 750
+  },
+  {
+    "siteId": "hasuda",
+    "siteName": "蓮田市公共施設予約・案内システム",
+    "facilityName": "総合市民体育館パルシー",
+    "roomName": "サブアリーナ１／２面Ａ",
     "date": "2026-12-20",
     "url": "https://www.task-asp.net/cu/eg/ykr112381.task",
     "timeStart": "12:00",
     "timeEnd": "17:00",
     "durationMinutes": 300
+  },
+  {
+    "siteId": "hasuda",
+    "siteName": "蓮田市公共施設予約・案内システム",
+    "facilityName": "総合市民体育館パルシー",
+    "roomName": "サブアリーナ１／２面Ｂ",
+    "date": "2026-12-19",
+    "url": "https://www.task-asp.net/cu/eg/ykr112381.task",
+    "timeStart": "09:00",
+    "timeEnd": "21:30",
+    "durationMinutes": 750
   },
   {
     "siteId": "hasuda",
