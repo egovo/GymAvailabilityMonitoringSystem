@@ -1,5 +1,13 @@
 [
   {
+    "id": "ageo-1797662690271",
+    "type": "error",
+    "siteId": "ageo",
+    "siteName": "上尾市公共施設予約システム",
+    "timestamp": "2026-12-19T06:44:50+00:00",
+    "message": "page.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('text=施設種類から探す')\n"
+  },
+  {
     "id": "hasuda-1797643957460",
     "type": "diff",
     "siteId": "hasuda",
