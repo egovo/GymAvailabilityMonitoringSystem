@@ -1,5 +1,13 @@
 [
   {
+    "id": "ageo-1797800321319",
+    "type": "error",
+    "siteId": "ageo",
+    "siteName": "上尾市公共施設予約システム",
+    "timestamp": "2026-12-20T20:58:41+00:00",
+    "message": "page.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('text=施設種類から探す')\n"
+  },
+  {
     "id": "okegawa-1797789448741",
     "type": "diff",
     "siteId": "okegawa",
