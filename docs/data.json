@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-20T02:02:19+00:00",
+  "generatedAt": "2026-12-20T07:22:11+00:00",
   "sites": [
     {
       "id": "okegawa",
       "name": "桶川サンアリーナ",
-      "checkedAt": "2026-12-20T01:56:54+00:00",
+      "checkedAt": "2026-12-20T07:19:00+00:00",
       "error": null,
       "results": []
     },
     {
       "id": "hasuda",
       "name": "蓮田市公共施設予約・案内システム",
-      "checkedAt": "2026-12-20T02:00:14+00:00",
+      "checkedAt": "2026-12-20T07:20:05+00:00",
       "error": null,
       "results": [
         {
@@ -396,7 +396,7 @@
       "checkedAt": "2026-07-31T20:47:11+00:00",
       "error": "page.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('text=施設種類から探す')\n",
       "results": [],
-      "lastErrorAt": "2026-12-20T02:02:19+00:00"
+      "lastErrorAt": "2026-12-20T07:22:11+00:00"
     }
   ]
 }
