@@ -1,5 +1,30 @@
 [
   {
+    "id": "okegawa-1798012799654",
+    "type": "diff",
+    "siteId": "okegawa",
+    "siteName": "桶川サンアリーナ",
+    "timestamp": "2026-12-23T07:59:59+00:00",
+    "added": [],
+    "removed": [
+      {
+        "date": "2026-12-27",
+        "facilityName": "桶川サンアリーナ",
+        "roomName": "バドミントンコート",
+        "timeStart": "18:00",
+        "timeEnd": "21:00"
+      }
+    ]
+  },
+  {
+    "id": "ageo-1798012991674",
+    "type": "error",
+    "siteId": "ageo",
+    "siteName": "上尾市公共施設予約システム",
+    "timestamp": "2026-12-23T08:03:11+00:00",
+    "message": "page.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('text=施設種類から探す')\n"
+  },
+  {
     "id": "hasuda-1797991004253",
     "type": "diff",
     "siteId": "hasuda",

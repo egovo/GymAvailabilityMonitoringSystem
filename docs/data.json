@@ -1,29 +1,17 @@
 {
-  "generatedAt": "2026-12-23T01:58:49+00:00",
+  "generatedAt": "2026-12-23T08:03:11+00:00",
   "sites": [
     {
       "id": "okegawa",
       "name": "桶川サンアリーナ",
-      "checkedAt": "2026-12-23T01:52:45+00:00",
+      "checkedAt": "2026-12-23T07:59:59+00:00",
       "error": null,
-      "results": [
-        {
-          "siteId": "okegawa",
-          "siteName": "桶川サンアリーナ",
-          "facilityName": "桶川サンアリーナ",
-          "roomName": "バドミントンコート",
-          "date": "2026-12-27",
-          "url": "https://okegawa-kousya.jp/okesun_yoyaku/okesun/akijyou/index2.php?y_n=2026&m_n=12&d_n=27",
-          "timeStart": "18:00",
-          "timeEnd": "21:00",
-          "durationMinutes": 180
-        }
-      ]
+      "results": []
     },
     {
       "id": "hasuda",
       "name": "蓮田市公共施設予約・案内システム",
-      "checkedAt": "2026-12-23T01:56:44+00:00",
+      "checkedAt": "2026-12-23T08:01:06+00:00",
       "error": null,
       "results": [
         {
@@ -496,7 +484,7 @@
       "checkedAt": "2026-07-31T20:47:11+00:00",
       "error": "page.click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('text=施設種類から探す')\n",
       "results": [],
-      "lastErrorAt": "2026-12-23T01:58:49+00:00"
+      "lastErrorAt": "2026-12-23T08:03:11+00:00"
     }
   ]
 }
