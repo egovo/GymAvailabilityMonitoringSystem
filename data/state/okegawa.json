@@ -31,5 +31,16 @@
     "timeStart": "09:00",
     "timeEnd": "13:00",
     "durationMinutes": 240
+  },
+  {
+    "siteId": "okegawa",
+    "siteName": "桶川サンアリーナ",
+    "facilityName": "桶川サンアリーナ",
+    "roomName": "バドミントンコート",
+    "date": "2027-01-31",
+    "url": "https://okegawa-kousya.jp/okesun_yoyaku/okesun/akijyou/index2.php?y_n=2027&m_n=1&d_n=31",
+    "timeStart": "09:00",
+    "timeEnd": "14:00",
+    "durationMinutes": 300
   }
 ]
